@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://bdvkuskctthhdcejtxja.supabase.co; font-src 'self'; connect-src 'self' https://bdvkuskctthhdcejtxja.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>We Run Things</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-512.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261215g">
+  <script src="app.js?v=20261215d" defer></script>
+  <script src="make.js?v=20261215d" defer></script>
+  <script src="ready.js?v=20261215h" defer></script>
+</head>
+<body>
+  <!-- Sign in: the backstage pass -->
+  <main id="gate" class="gate" hidden>
+    <div class="pass">
+      <p class="wordmark wordmark-lg">We Run Things</p>
+      <p class="pass-kicker">Team Kit</p>
+      <div class="tear" aria-hidden="true"></div>
+      <div class="pass-form" id="gate-names">
+        <p class="pass-kicker who">Who's this?</p>
+        <button type="button" class="btn btn-pink name-btn" data-name="Sav">Sav</button>
+        <button type="button" class="btn btn-pink name-btn" data-name="Rams">Rams</button>
+        <button type="button" class="btn btn-pink name-btn" data-name="Josh">Josh</button>
+        <button type="button" class="btn btn-pink name-btn" data-name="Cold World">Cold World</button>
+        <p class="msg" id="gate-msg" role="alert"></p>
+      </div>
+      <p class="pass-foot">Tap your name to get in.</p>
+    </div>
+  </main>
+
+  <!-- The kit -->
+  <div id="app" hidden>
+    <header class="top">
+      <p class="wordmark">We Run Things</p>
+      <p class="brands">Team Kit</p>
+      <p class="hello" id="hello"></p>
+      <nav class="events" id="events" role="tablist" aria-label="Which party"></nav>
+      <section class="event-card" id="event-card" aria-live="polite">
+        <img class="ev-logo" id="ev-logo" alt="" hidden>
+        <div class="count">
+          <span class="count-num" id="count-num">--</span>
+          <span class="count-label"><span id="count-unit">days</span><br><span id="count-to">to the party</span></span>
+        </div>
+        <p class="facts" id="facts"></p>
+      </section>
+    </header>
+
+    <nav class="views" role="tablist" aria-label="Section">
+      <button role="tab" class="view-btn" data-view="make" aria-selected="true">Make a post</button>
+      <button role="tab" class="view-btn" data-view="kit" aria-selected="false">Ready to post</button>
+      <button role="tab" class="view-btn" data-view="ready" aria-selected="false">Checklist</button>
+      <button role="tab" class="view-btn" data-view="approve" id="view-btn-approve" aria-selected="false" hidden>Approve <b id="a-count"></b></button>
+    </nav>
+
+    <div id="view-make" class="make">
+      <section class="step step-pic" aria-labelledby="s1">
+        <h2 class="h2" id="s1"><span class="num">1</span>Picture</h2>
+        <div class="stage">
+          <canvas id="m-canvas" width="1080" height="1350" role="img" aria-label="Your post preview"></canvas>
+          <div class="stage-note" id="m-empty"><strong>No picture yet</strong><span>Make a new one, or pick one that's already approved.</span></div>
+          <div class="stage-note stage-wait" id="m-wait" hidden><strong>Making your picture</strong><span id="m-secs"></span><i></i></div>
+        </div>
+        <label for="m-note" class="sr">Add a detail</label>
+        <input id="m-note" class="field" maxlength="200" placeholder="Add a detail if you want (e.g. everybody in white)">
+        <button type="button" class="btn btn-pink wide" id="m-new">Make a picture</button>
+        <button type="button" class="btn btn-ghost wide" id="m-approved">Use an approved picture</button>
+        <p class="msg" id="m-msg" role="status"></p>
+        <p class="mini" id="m-recent-h" hidden>Your last pictures · tap one to go back to it</p>
+        <div class="recent" id="m-recent"></div>
+      </section>
+
+      <div class="steps">
+        <section class="step" id="step-words" aria-labelledby="s2">
+          <h2 class="h2" id="s2"><span class="num">2</span>Words on it</h2>
+          <div class="picks" id="m-words"></div>
+          <input id="m-custom" class="field" maxlength="40" placeholder="Your line" aria-label="Your line" hidden>
+          <div class="picks picks-sub" id="m-style"></div>
+        </section>
+        <section class="step" id="step-done" aria-labelledby="s2b" hidden>
+          <h2 class="h2" id="s2b"><span class="num">2</span>Words on it</h2>
+          <p class="sub">This picture is already finished, so nothing goes on top of it.</p>
+        </section>
+
+        <section class="step" aria-labelledby="s3">
+          <h2 class="h2" id="s3"><span class="num">3</span>Caption</h2>
+          <div class="picks" id="m-kind"></div>
+          <button type="button" class="btn btn-ghost wide" id="m-write">Write caption</button>
+          <textarea id="m-cap" maxlength="2500" rows="10" aria-label="Caption" placeholder="Your caption shows here. Change anything you like, or write your own."></textarea>
+          <p class="msg" id="m-cap-msg" role="status"></p>
+        </section>
+
+        <section class="step" aria-labelledby="s4">
+          <h2 class="h2" id="s4"><span class="num">4</span>Song</h2>
+          <div class="picks" id="m-mood"></div>
+          <div class="song-row"><div class="song none" id="m-song">No song yet</div>
+            <button type="button" class="btn btn-ghost" id="m-another">Pick one</button></div>
+          <p class="mini">Songs can't be added to a scheduled post. Add yours in Instagram right after it goes up.</p>
+        </section>
+
+        <section class="step finish" aria-labelledby="s5">
+          <h2 class="h2" id="s5"><span class="num">5</span>Take it</h2>
+          <p class="sub">Your own page or your own ads: save it and go.</p>
+          <div class="take">
+            <button type="button" class="btn btn-pink" id="m-save" disabled>Save picture</button>
+            <button type="button" class="btn btn-ghost" id="m-copy">Copy caption</button>
+            <button type="button" class="btn btn-ghost" id="m-link">Copy link</button>
+          </div>
+          <p class="sub send-sub">On our pages or our ads: it goes to Korey first, then it goes up.</p>
+          <div class="send">
+            <label for="m-where" class="sr">Where should it go</label>
+            <select id="m-where" class="field"><option value="page">Our pages</option><option value="ad">Our ads</option></select>
+            <fieldset class="when">
+              <legend class="sr">When should it go up</legend>
+              <label class="kind"><input type="radio" name="when" value="asap" checked><span>As soon as it's approved</span></label>
+              <label class="kind"><input type="radio" name="when" value="later"><span>At a set time</span></label>
+            </fieldset>
+            <input id="m-at" class="field" type="datetime-local" aria-label="Day and time it should go up" hidden>
+            <p class="notice" id="m-notice">Heads up: Instagram can't add a song to a post that goes up on its own. It goes up with no song, so open it in Instagram right after it posts and add yours.</p>
+            <input id="m-sendnote" class="field" maxlength="500" placeholder="Note for Korey (who it's for, anything he should know)" aria-label="Note for Korey">
+            <button type="button" class="btn btn-pink" id="m-send" disabled>Send to Korey</button>
+          </div>
+          <p class="msg" id="m-send-msg" role="status"></p>
+          <ol class="reqs" id="m-subs"></ol>
+        </section>
+      </div>
+    </div>
+
+    <div id="view-ready" class="ready" hidden>
+      <p class="hint">Everyone sees changes as they happen. Tap a cost to add a payment or change it. Tap the circle on a task to move it along.</p>
+      <section class="r-card" id="r-sum" aria-live="polite"></section>
+      <p class="r-livebar" id="r-live">Loading…</p>
+
+      <div class="r-actions">
+        <button type="button" class="btn btn-pink" id="r-open-pay" aria-pressed="false">I put money in</button>
+        <button type="button" class="btn btn-ghost" id="r-open-line" aria-pressed="false">Add a cost</button>
+        <button type="button" class="btn btn-ghost" id="r-open-task" aria-pressed="false">Add a task</button>
+      </div>
+      <p class="msg" id="r-msg" role="status"></p>
+
+      <section class="r-formbox" id="r-form-pay" hidden>
+        <h2 class="h2">I put money in</h2>
+        <label class="r-f"><span class="r-fl">Toward which cost</span><select id="r-pay-item" class="field"></select></label>
+        <label class="r-f"><span class="r-fl">Amount ($)</span><input id="r-pay-amt" class="field" type="number" inputmode="decimal" step="0.01" min="0" placeholder="e.g. 500"></label>
+        <label class="r-f"><span class="r-fl">Note (optional)</span><input id="r-pay-note" class="field" maxlength="200" placeholder="e.g. cash, Zelle, deposit"></label>
+        <button type="button" class="btn btn-pink" id="r-pay-go">Add it</button>
+      </section>
+      <section class="r-formbox" id="r-form-line" hidden>
+        <h2 class="h2">Add a cost</h2>
+        <label class="r-f"><span class="r-fl">What is it</span><input id="r-line-name" class="field" maxlength="80" placeholder="e.g. Bartenders"></label>
+        <label class="r-f"><span class="r-fl">How many</span><input id="r-line-qty" class="field" type="number" inputmode="numeric" step="1" min="1" value="1"></label>
+        <label class="r-f"><span class="r-fl">Price each ($, leave blank if not known)</span><input id="r-line-amt" class="field" type="number" inputmode="decimal" step="0.01" min="0" placeholder="e.g. 150"></label>
+        <label class="r-f"><span class="r-fl">Type</span><select id="r-line-kind" class="field"><option value="cost">A cost</option><option value="section">A section</option></select></label>
+        <label class="r-f"><span class="r-fl">Note (optional)</span><input id="r-line-note" class="field" maxlength="200"></label>
+        <button type="button" class="btn btn-pink" id="r-line-go">Add cost</button>
+      </section>
+      <section class="r-formbox" id="r-form-task" hidden>
+        <h2 class="h2">Add a task</h2>
+        <label class="r-f"><span class="r-fl">What needs to get done</span><input id="r-task-title" class="field" maxlength="140" placeholder="e.g. Pick up the balloons"></label>
+        <label class="r-f"><span class="r-fl">Group</span><input id="r-task-cat" class="field" maxlength="40" list="r-cats" value="General"></label>
+        <datalist id="r-cats"></datalist>
+        <label class="r-f"><span class="r-fl">Who has it (optional)</span><input id="r-task-owner" class="field" maxlength="60"></label>
+        <label class="r-f"><span class="r-fl">Note (optional)</span><input id="r-task-note" class="field" maxlength="200"></label>
+        <button type="button" class="btn btn-pink" id="r-task-go">Add task</button>
+      </section>
+
+      <div class="r-cols">
+        <section aria-labelledby="r-h-money">
+          <h2 class="h2" id="r-h-money">Money</h2>
+          <ul class="r-list" id="r-items"></ul>
+        </section>
+        <section aria-labelledby="r-h-tasks">
+          <h2 class="h2" id="r-h-tasks">Checklist</h2>
+          <div id="r-tasks"></div>
+        </section>
+      </div>
+
+      <section aria-labelledby="r-h-feed">
+        <h2 class="h2" id="r-h-feed">Just happened</h2>
+        <ul class="r-list" id="r-feed"></ul>
+      </section>
+    </div>
+
+    <div id="view-approve" class="approve" hidden>
+      <p class="hint" id="a-spend"></p>
+      <div id="a-list" class="ap-list"></div>
+      <h2 class="h2" id="a-done-h" hidden>Already answered</h2>
+      <div id="a-done" class="ap-list"></div>
+    </div>
+
+    <div id="view-kit" hidden>
+    <section class="kit" aria-labelledby="kit-h">
+      <h2 id="kit-h" class="h2">Paste this with every post</h2>
+      <div class="chips">
+        <button class="chip" data-copy="link"><span class="chip-k">Link</span><span class="chip-v" id="kit-link"></span></button>
+        <button class="chip" data-copy="tags"><span class="chip-k">Tag</span><span class="chip-v" id="kit-tags"></span></button>
+        <button class="chip" data-copy="hash"><span class="chip-k">Hashtags</span><span class="chip-v" id="kit-hash"></span></button>
+        <button class="chip chip-all" data-copy="all"><span class="chip-k">Copy all three</span><span class="chip-v">Link, tags and hashtags in one go</span></button>
+      </div>
+      <p class="rule" id="kit-rule"></p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Picture type">
+      <button role="tab" class="tab" data-tab="pictures" aria-selected="true">Pictures <b id="n-pictures">0</b></button>
+      <button role="tab" class="tab" data-tab="banners" aria-selected="false">Banners <b id="n-banners">0</b></button>
+      <button role="tab" class="tab" data-tab="slides" aria-selected="false">Slides <b id="n-slides">0</b></button>
+    </nav>
+
+    <section class="wall-wrap" aria-live="polite">
+      <p class="hint" id="hint"></p>
+      <div class="wall" id="wall"></div>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h" class="h2">Need a picture?</h2>
+      <p class="sub">Tell the studio what you need. Korey signs off on everything before it lands here.</p>
+      <form id="ask-form" novalidate>
+        <div class="kinds" role="radiogroup" aria-label="What do you need">
+          <label class="kind"><input type="radio" name="kind" value="new" checked><span>New picture</span></label>
+          <label class="kind"><input type="radio" name="kind" value="edit"><span>Change one</span></label>
+          <label class="kind"><input type="radio" name="kind" value="other"><span>Something else</span></label>
+        </div>
+        <label for="ask-text" class="sr">What you need</label>
+        <textarea id="ask-text" maxlength="460" rows="4"
+          placeholder="e.g. A Story with my name on it for Friday. Or: party #34 without the logo."></textarea>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="ask-row">
+          <span class="counter" id="ask-count">0 / 460</span>
+          <button type="submit" class="btn btn-pink" id="ask-btn">Send request</button>
+        </div>
+        <p class="msg" id="ask-msg" role="status"></p>
+      </form>
+      <ol class="reqs" id="reqs"></ol>
+    </section>
+
+    </div>
+
+    <footer class="foot">
+      <button class="link" id="refresh">Refresh</button>
+      <span>·</span>
+      <button class="link" id="signout">Sign out</button>
+    </footer>
+  </div>
+
+  <!-- Viewer -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
+    <div class="v-bar">
+      <button class="v-x" id="v-close" aria-label="Close">✕</button>
+      <span class="v-title" id="v-title"></span>
+      <span class="v-pos" id="v-pos"></span>
+    </div>
+    <div class="v-stage" id="v-stage"></div>
+    <div class="v-actions">
+      <button class="btn btn-ghost" id="v-prev" aria-label="Previous">‹</button>
+      <button class="btn btn-pink v-save" id="v-save">Save</button>
+      <button class="btn btn-ghost v-use" id="v-use">Use in a post</button>
+      <button class="btn btn-ghost" id="v-next" aria-label="Next">›</button>
+    </div>
+    <p class="v-note" id="v-note"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
